@@ -1,6 +1,6 @@
 # Microfrontends Architecture — Angular + Native Federation
 
-Implementação de referência (2026) de uma plataforma de microfrontends: um
+Implementação de referência de uma plataforma de microfrontends: um
 **HUB (shell)** que compõe, em **runtime**, aplicações Angular construídas e
 deployáveis de forma independente.
 
