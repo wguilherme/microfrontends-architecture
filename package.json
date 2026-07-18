@@ -1,0 +1,24 @@
+{
+  "name": "microfrontends-architecture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reference architecture: Angular microfrontends with Native Federation (hub shell + independent remotes)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w packages/shared && concurrently -n shell,dashboard,orders -c blue,green,yellow \"npm run start -w apps/shell\" \"npm run start -w apps/mfe-dashboard\" \"npm run start -w apps/mfe-orders\"",
+    "build": "npm run build -w packages/shared && npm run build -w apps/mfe-dashboard && npm run build -w apps/mfe-orders && npm run build -w apps/shell"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.27.7": true
+  }
+}

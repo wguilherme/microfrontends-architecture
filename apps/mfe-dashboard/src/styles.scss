@@ -1,0 +1,8 @@
+@use 'mfe-theme';
+
+@include mfe-theme.app-theme();
+
+html,
+body {
+  height: 100%;
+}

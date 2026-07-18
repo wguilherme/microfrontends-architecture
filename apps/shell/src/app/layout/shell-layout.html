@@ -1,0 +1,68 @@
+<mat-toolbar class="toolbar">
+  <button matIconButton aria-label="Toggle menu" (click)="toggleSidenav()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="brand" routerLink="/">MFE Hub</span>
+  <span class="spacer"></span>
+
+  <button matIconButton aria-label="Toggle theme" (click)="themeContext.toggle()">
+    <mat-icon>{{ themeContext.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <button
+    matIconButton
+    aria-label="Notifications"
+    [matMenuTriggerFor]="notificationsMenu"
+  >
+    @if (notifications.count() > 0) {
+      <mat-icon [matBadge]="notifications.count()" matBadgeColor="warn">notifications</mat-icon>
+    } @else {
+      <mat-icon>notifications_none</mat-icon>
+    }
+  </button>
+  <mat-menu #notificationsMenu="matMenu" class="notifications-menu">
+    @if (notifications.all().length === 0) {
+      <div class="empty-notifications">No notifications</div>
+    } @else {
+      @for (item of notifications.all(); track $index) {
+        <div mat-menu-item class="notification-item" [attr.data-severity]="item.severity">
+          <span class="notification-message">{{ item.message }}</span>
+          <span class="notification-source">from {{ item.source }}</span>
+        </div>
+      }
+      <mat-divider />
+      <button mat-menu-item (click)="notifications.clear()">
+        <mat-icon>clear_all</mat-icon>
+        Clear all
+      </button>
+    }
+  </mat-menu>
+
+  <span class="user">
+    <mat-icon>account_circle</mat-icon>
+    {{ userContext.user().name }}
+  </span>
+</mat-toolbar>
+
+<mat-sidenav-container class="container">
+  <mat-sidenav mode="side" [opened]="sidenavOpened()" class="sidenav">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>home</mat-icon>
+        <span matListItemTitle>Home</span>
+      </a>
+      <mat-divider />
+      <div class="section-label">Applications</div>
+      @for (app of apps; track app.remoteName) {
+        <a mat-list-item [routerLink]="['/', app.route]" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>{{ app.icon }}</mat-icon>
+          <span matListItemTitle>{{ app.displayName }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>
