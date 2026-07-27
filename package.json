@@ -2,14 +2,14 @@
   "name": "microfrontends-architecture",
   "version": "1.0.0",
   "private": true,
-  "description": "Reference architecture: Angular microfrontends with Native Federation (hub shell + independent remotes)",
+  "description": "Reference architecture: multi-framework microfrontends with Module Federation 2.0 (Angular hub + Angular and React remotes)",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run build -w packages/shared && concurrently -n shell,dashboard,orders -c blue,green,yellow \"npm run start -w apps/shell\" \"npm run start -w apps/mfe-dashboard\" \"npm run start -w apps/mfe-orders\"",
-    "build": "npm run build -w packages/shared && npm run build -w apps/mfe-dashboard && npm run build -w apps/mfe-orders && npm run build -w apps/shell"
+    "dev": "npm run build -w packages/shared && concurrently -n shell,dashboard,orders,react-demo -c blue,green,yellow,magenta \"npm run start -w apps/shell\" \"npm run start -w apps/mfe-dashboard\" \"npm run start -w apps/mfe-orders\" \"npm run dev -w apps/mfe-react-demo\"",
+    "build": "npm run build -w packages/shared && npm run build -w apps/mfe-dashboard && npm run build -w apps/mfe-orders && npm run build -w apps/mfe-react-demo && npm run build -w apps/shell"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
@@ -18,7 +18,11 @@
     "node": ">=22"
   },
   "allowScripts": {
+    "@parcel/watcher@2.5.6": true,
     "esbuild@0.28.1": true,
-    "esbuild@0.27.7": true
+    "fsevents@2.3.3": true,
+    "lmdb@3.5.1": true,
+    "msgpackr-extract@3.0.4": true,
+    "@swc/core@1.15.46": true
   }
 }

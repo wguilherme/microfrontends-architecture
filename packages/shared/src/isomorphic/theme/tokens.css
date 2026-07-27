@@ -1,0 +1,61 @@
+/* Platform design tokens: single source of truth for color, shape and
+   spacing across every microfrontend, whatever UI kit it uses locally.
+   Angular apps map Material's system tokens onto these variables (see
+   apps [star] /src/styles.scss); the React app consumes them directly. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand color ramp (azure), light/dark resolved per token below. */
+  --mfe-color-primary: light-dark(#0b57a4, #9ecbff);
+  --mfe-color-on-primary: light-dark(#ffffff, #00325a);
+  --mfe-color-primary-container: light-dark(#d6e3ff, #284876);
+  --mfe-color-on-primary-container: light-dark(#001b3d, #d6e3ff);
+
+  --mfe-color-tertiary: light-dark(#3d5b8f, #b3c6ff);
+  --mfe-color-on-tertiary-container: light-dark(#001842, #dbe4ff);
+  --mfe-color-tertiary-container: light-dark(#dbe4ff, #24406f);
+
+  --mfe-color-surface: light-dark(#f9f9ff, #111318);
+  --mfe-color-on-surface: light-dark(#1a1c1e, #e3e2e6);
+  --mfe-color-on-surface-variant: light-dark(#44474a, #c4c6cb);
+  --mfe-color-surface-container-low: light-dark(#f2f2fa, #1a1c20);
+  --mfe-color-surface-container: light-dark(#eceef4, #1e2024);
+  --mfe-color-surface-container-high: light-dark(#e6e8ee, #282a2e);
+
+  --mfe-color-outline: light-dark(#74777b, #8e9195);
+  --mfe-color-outline-variant: light-dark(#c4c6cb, #44474a);
+
+  --mfe-color-success: light-dark(#0f7b3c, #7ddb9c);
+  --mfe-color-warn: light-dark(#8c1d18, #ffb4ab);
+
+  /* Flatter shape system than most default design systems (less rounded). */
+  --mfe-corner-xs: 2px;
+  --mfe-corner-sm: 4px;
+  --mfe-corner-md: 6px;
+  --mfe-corner-lg: 10px;
+  --mfe-corner-xl: 12px;
+
+  --mfe-space-1: 4px;
+  --mfe-space-2: 8px;
+  --mfe-space-3: 16px;
+  --mfe-space-4: 24px;
+  --mfe-space-5: 32px;
+
+  --mfe-font-family: Roboto, ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--mfe-color-surface);
+  color: var(--mfe-color-on-surface);
+  font-family: var(--mfe-font-family);
+  margin: 0;
+}
+
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85em;
+  background-color: var(--mfe-color-surface-container-high);
+  border-radius: var(--mfe-corner-xs);
+  padding: 1px 5px;
+}

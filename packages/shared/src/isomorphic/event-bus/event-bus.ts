@@ -4,7 +4,8 @@
  * Framework-agnostic on purpose: microfrontends must never import each other,
  * so all cross-app communication flows through this contract. The bus is backed
  * by a single EventTarget stored on `window`, which keeps it a true singleton
- * even if module federation ever resolves two copies of this package.
+ * even if module federation resolves more than one copy of this package —
+ * which is exactly what can happen across independent Angular/React builds.
  */
 
 export interface OrderCreatedEvent {

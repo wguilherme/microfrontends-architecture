@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { OrderCreatedEvent, eventBus } from '@mfe/shared';
+import { OrderCreatedEvent, eventBus } from '@mfe/shared/isomorphic';
 
 export interface Order {
   id: string;
@@ -16,7 +16,7 @@ const SEED_ORDERS: Order[] = [
 
 /**
  * Local state of this microfrontend. Other apps never reach into this store;
- * they only see what is published on the shared event bus.
+ * they only see what is published on the shared, framework-agnostic event bus.
  */
 @Injectable({ providedIn: 'root' })
 export class OrdersStore {

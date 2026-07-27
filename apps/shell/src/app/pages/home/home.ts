@@ -10,10 +10,11 @@ import { REMOTE_APPS } from '../../core/remote-registry';
   imports: [RouterLink, MatCardModule, MatIconModule, MatButtonModule],
   template: `
     <div class="home">
-      <h1>Microfrontends Hub</h1>
+      <h1>Multi-framework Microfrontends Hub</h1>
       <p>
-        Each application below is an independently built and deployed Angular app,
-        loaded at runtime via Native Federation.
+        Each application below is an independently built and deployed app,
+        loaded at runtime via Module Federation 2.0 — regardless of the
+        framework it was built with.
       </p>
       <div class="cards">
         @for (app of apps; track app.remoteName) {
@@ -21,7 +22,7 @@ import { REMOTE_APPS } from '../../core/remote-registry';
             <mat-card-header>
               <mat-icon mat-card-avatar>{{ app.icon }}</mat-icon>
               <mat-card-title>{{ app.displayName }}</mat-card-title>
-              <mat-card-subtitle>{{ app.remoteName }}</mat-card-subtitle>
+              <mat-card-subtitle>{{ app.remoteName }} · {{ app.kind }}</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
               <p>{{ app.description }}</p>

@@ -40,55 +40,23 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-architects/native-federation:build",
+          "builder": "ngx-build-plus:browser",
           "options": {
-            "cacheExternalArtifacts": true
-          },
-          "configurations": {
-            "production": {
-              "target": "mfe-dashboard:esbuild:production"
-            },
-            "development": {
-              "target": "mfe-dashboard:esbuild:development",
-              "dev": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular-architects/native-federation:build",
-          "options": {
-            "target": "mfe-dashboard:serve-original:development",
-            "rebuildDelay": 500,
-            "cacheExternalArtifacts": true,
-            "dev": true,
-            "devServer": true,
-            "port": 0
-          }
-        },
-        "esbuild": {
-          "builder": "@angular/build:application",
-          "options": {
-            "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "output": "."
               }
             ],
-            "styles": [
-              "src/styles.scss"
-            ],
-            "polyfills": [
-              "es-module-shims"
-            ],
-            "stylePreprocessorOptions": {
-              "includePaths": [
-                "../../packages/shared/src/theme"
-              ]
-            }
+            "styles": ["src/styles.scss"],
+            "main": "src/main.ts",
+            "outputPath": "dist/mfe-dashboard",
+            "index": "src/index.html",
+            "extraWebpackConfig": "webpack.config.js",
+            "commonChunk": false
           },
           "configurations": {
             "production": {
@@ -104,7 +72,8 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "extraWebpackConfig": "webpack.prod.config.js"
             },
             "development": {
               "optimization": false,
@@ -114,19 +83,25 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve-original": {
-          "builder": "@angular/build:dev-server",
+        "serve": {
+          "builder": "ngx-build-plus:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "mfe-dashboard:esbuild:production"
+              "buildTarget": "mfe-dashboard:build:production",
+              "extraWebpackConfig": "webpack.prod.config.js"
             },
             "development": {
-              "buildTarget": "mfe-dashboard:esbuild:development"
+              "buildTarget": "mfe-dashboard:build:development"
             }
           },
           "defaultConfiguration": "development",
           "options": {
-            "port": 4201
+            "port": 4201,
+            "publicHost": "http://localhost:4201",
+            "extraWebpackConfig": "webpack.config.js",
+            "headers": {
+              "Access-Control-Allow-Origin": "*"
+            }
           }
         }
       }

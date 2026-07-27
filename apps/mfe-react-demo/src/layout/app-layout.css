@@ -1,0 +1,106 @@
+.app-layout {
+  display: flex;
+  height: 100%;
+  font-family: var(--mfe-font-family);
+}
+
+.sidenav {
+  width: 240px;
+  padding: var(--mfe-space-3);
+  background-color: var(--mfe-color-surface-container-low);
+  border-right: 1px solid var(--mfe-color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mfe-space-3);
+}
+
+.app-label {
+  font-weight: 500;
+  color: var(--mfe-color-primary);
+  padding: var(--mfe-space-1) 4px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mfe-space-1);
+}
+
+.nav-list a {
+  padding: var(--mfe-space-2) var(--mfe-space-2);
+  border-radius: var(--mfe-corner-sm);
+  color: var(--mfe-color-on-surface);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-list a.active-link {
+  background-color: var(--mfe-color-primary-container);
+  color: var(--mfe-color-on-primary-container);
+}
+
+.theme-toggle {
+  margin-top: auto;
+  padding: var(--mfe-space-2);
+  border: 1px solid var(--mfe-color-outline-variant);
+  border-radius: var(--mfe-corner-sm);
+  background: var(--mfe-color-surface);
+  color: var(--mfe-color-on-surface);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.content {
+  flex: 1;
+  padding: var(--mfe-space-4);
+  overflow: auto;
+}
+
+.content .card {
+  background-color: var(--mfe-color-surface-container);
+  border: 1px solid var(--mfe-color-outline-variant);
+  border-radius: var(--mfe-corner-lg);
+  padding: var(--mfe-space-3);
+  max-width: 420px;
+}
+
+.content .kpi-row {
+  display: flex;
+  gap: var(--mfe-space-3);
+  flex-wrap: wrap;
+  margin-top: var(--mfe-space-3);
+}
+
+.content .kpi {
+  background-color: var(--mfe-color-surface-container);
+  border: 1px solid var(--mfe-color-outline-variant);
+  border-radius: var(--mfe-corner-lg);
+  padding: var(--mfe-space-3);
+  width: 220px;
+}
+
+.content .kpi .value {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.content .kpi .label {
+  font-size: 13px;
+  color: var(--mfe-color-on-surface-variant);
+}
+
+.content code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85em;
+  background-color: var(--mfe-color-surface-container-high);
+  border-radius: var(--mfe-corner-xs);
+  padding: 1px 5px;
+}
+
+.content .hint {
+  margin-top: var(--mfe-space-4);
+  font-size: 13px;
+  color: var(--mfe-color-on-surface-variant);
+  max-width: 480px;
+}

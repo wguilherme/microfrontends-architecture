@@ -1,31 +1,35 @@
 {
   "name": "@mfe/shared",
   "version": "1.0.0",
-  "description": "Shared kernel for the microfrontends platform: typed event bus, user context and Material theme",
+  "description": "Shared kernel for the microfrontends platform: isomorphic contracts (event bus, user, theme, design tokens) plus framework-specific adapters",
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+    "./isomorphic": {
+      "types": "./dist/isomorphic/index.d.ts",
+      "default": "./dist/isomorphic/index.js"
     },
-    "./theme": {
-      "sass": "./src/theme/_mfe-theme.scss",
-      "default": "./src/theme/_mfe-theme.scss"
-    }
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "default": "./dist/angular/index.js"
+    },
+    "./isomorphic/theme/tokens.css": "./src/isomorphic/theme/tokens.css"
   },
   "files": [
     "dist",
-    "src/theme"
+    "src/isomorphic/theme"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
-    "@angular/core": "^22.0.0"
+    "@angular/core": "^21.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "typescript": "~6.0.2"
+    "typescript": "~5.9.2"
   }
 }

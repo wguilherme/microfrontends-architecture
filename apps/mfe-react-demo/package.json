@@ -1,0 +1,29 @@
+{
+  "name": "mfe-react-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4203",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview --port 4203"
+  },
+  "dependencies": {
+    "@mfe/shared": "1.0.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.9.6"
+  },
+  "devDependencies": {
+    "@module-federation/bridge-react": "^2.8.0",
+    "@module-federation/vite": "^1.9.0",
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react-swc": "^4.3.1",
+    "oxlint": "^1.71.0",
+    "typescript": "~5.9.2",
+    "vite": "^8.1.1"
+  }
+}

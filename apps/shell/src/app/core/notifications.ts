@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { eventBus, MfeNotification } from '@mfe/shared';
+import { eventBus, MfeNotification } from '@mfe/shared/isomorphic';
 
 /**
  * Collects notifications emitted by any microfrontend through the shared

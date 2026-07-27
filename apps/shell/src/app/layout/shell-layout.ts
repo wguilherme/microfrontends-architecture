@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
-import { THEME_CONTEXT, USER_CONTEXT } from '@mfe/shared';
+import { THEME_CONTEXT, USER_CONTEXT } from '@mfe/shared/angular';
 import { REMOTE_APPS } from '../core/remote-registry';
 import { ShellNotifications } from '../core/notifications';
 

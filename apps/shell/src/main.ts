@@ -1,6 +1,6 @@
-import { initFederation } from '@angular-architects/native-federation';
+import { initFederation } from '@angular-architects/module-federation';
 
-initFederation('federation.manifest.json')
+initFederation('mf.manifest.json')
   .catch((err) => console.error(err))
   .then((_) => import('./bootstrap'))
   .catch((err) => console.error(err));

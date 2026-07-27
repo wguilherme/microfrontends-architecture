@@ -7,7 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 /**
  * Fallback rendered when a remote's entry point cannot be fetched (remote down,
  * bad manifest URL, network failure). Keeps the shell alive: one broken
- * microfrontend must never take the platform down.
+ * microfrontend must never take the platform down — Angular or foreign.
  */
 @Component({
   selector: 'app-remote-unavailable',

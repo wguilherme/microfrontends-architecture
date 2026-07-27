@@ -1,4 +1,0 @@
-{
-  "mfe-dashboard": "http://localhost:4201/remoteEntry.json",
-  "mfe-orders": "http://localhost:4202/remoteEntry.json"
-}

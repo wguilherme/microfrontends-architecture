@@ -1,8 +1,58 @@
-@use 'mfe-theme';
+// Angular Material is themed by *mapping* its system tokens onto the
+// platform-wide design tokens in @mfe/shared/isomorphic/theme/tokens.css —
+// the single source of truth every microfrontend reads from, Angular or not.
+@use '@angular/material' as mat;
+@import '@mfe/shared/isomorphic/theme/tokens.css';
 
-@include mfe-theme.app-theme();
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
 
-html,
+  // Override Material's generated tokens with the shared design tokens.
+  --mat-sys-primary: var(--mfe-color-primary);
+  --mat-sys-on-primary: var(--mfe-color-on-primary);
+  --mat-sys-primary-container: var(--mfe-color-primary-container);
+  --mat-sys-on-primary-container: var(--mfe-color-on-primary-container);
+  --mat-sys-tertiary: var(--mfe-color-tertiary);
+  --mat-sys-tertiary-container: var(--mfe-color-tertiary-container);
+  --mat-sys-on-tertiary-container: var(--mfe-color-on-tertiary-container);
+  --mat-sys-surface: var(--mfe-color-surface);
+  --mat-sys-on-surface: var(--mfe-color-on-surface);
+  --mat-sys-on-surface-variant: var(--mfe-color-on-surface-variant);
+  --mat-sys-surface-container-low: var(--mfe-color-surface-container-low);
+  --mat-sys-surface-container: var(--mfe-color-surface-container);
+  --mat-sys-surface-container-high: var(--mfe-color-surface-container-high);
+  --mat-sys-outline: var(--mfe-color-outline);
+  --mat-sys-outline-variant: var(--mfe-color-outline-variant);
+
+  // Flatter shape system: tone down M3's default heavy rounding.
+  --mat-sys-corner-extra-large: var(--mfe-corner-xl);
+  --mat-sys-corner-large: var(--mfe-corner-lg);
+  --mat-sys-corner-medium: var(--mfe-corner-md);
+  --mat-sys-corner-small: var(--mfe-corner-sm);
+  --mat-sys-corner-extra-small: var(--mfe-corner-xs);
+  --mat-sys-corner-full: var(--mfe-corner-md);
+}
+
 body {
   height: 100%;
+}
+
+h1 {
+  font: var(--mat-sys-headline-small);
+  margin: 0 0 12px;
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  margin: 0 0 8px;
 }

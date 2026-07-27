@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/withneyguilherme/.asdf/installs/nodejs/24.18.0/bin/node /Volumes/SSD/Projects/personal/microfrontends-architecture/apps/mfe-react-demo/node_modules/typescript/bin/tsc --project /Volumes/SSD/Projects/personal/microfrontends-architecture/apps/mfe-react-demo/node_modules/.federation/tsconfig.504f64fe886d13499298dfd8f2bf2de0.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "/Users/withneyguilherme/.asdf/installs/nodejs/24.18.0/bin/node /Volumes/SSD/Projects/personal/microfrontends-architecture/apps/mfe-react-demo/node_modules/typescript/bin/tsc --project /Volumes/SSD/Projects/personal/microfrontends-architecture/apps/mfe-react-demo/node_modules/.federation/tsconfig.504f64fe886d13499298dfd8f2bf2de0.json"
+    },
+    "timestamp": 1784414919048
+  }
+}

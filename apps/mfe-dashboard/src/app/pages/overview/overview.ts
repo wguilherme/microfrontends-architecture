@@ -1,7 +1,8 @@
 import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { USER_CONTEXT, eventBus } from '@mfe/shared';
+import { USER_CONTEXT } from '@mfe/shared/angular';
+import { eventBus } from '@mfe/shared/isomorphic';
 
 @Component({
   selector: 'dash-overview',
@@ -36,9 +37,9 @@ import { USER_CONTEXT, eventBus } from '@mfe/shared';
       </mat-card>
     </div>
     <p class="hint">
-      Create an order in the <strong>Orders</strong> app and watch the last card
-      update — the two microfrontends never import each other; the count arrives
-      through the shared event bus.
+      Create an order in the <strong>Orders</strong> app (or the React demo)
+      and watch the last card update — microfrontends never import each other;
+      the count arrives through the shared, framework-agnostic event bus.
     </p>
   `,
   styles: `

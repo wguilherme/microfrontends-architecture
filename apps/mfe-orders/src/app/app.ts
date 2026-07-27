@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { THEME_CONTEXT } from '@mfe/shared';
+import { THEME_CONTEXT } from '@mfe/shared/angular';
 
 /** Root used only in standalone mode; inside the hub the shell provides the chrome. */
 @Component({

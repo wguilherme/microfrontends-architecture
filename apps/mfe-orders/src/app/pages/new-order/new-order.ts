@@ -15,7 +15,7 @@ import { OrdersStore } from '../../core/orders-store';
     <h1>New order</h1>
     <p class="hint">
       Creating an order emits <code>mfe:order-created</code> on the shared event
-    bus: the shell shows a notification and the Dashboard updates its counter —
+      bus: the shell shows a notification and the Dashboard updates its counter —
       without any coupling between the apps.
     </p>
     <mat-card appearance="outlined" class="form-card">
